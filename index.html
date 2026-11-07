@@ -205,6 +205,7 @@ input.txt:focus{border-color:var(--acc)}
 <div id="album" class="sc"></div>
 <div id="about" class="sc"></div>
 <script>
+window.TD3D_V = "2.1.0";
 const ART_FILES = ["ants-ant","ants-floor","ants-goal","ants-ice","ants-stone","ants-wall","arty-shell","arty-t1","arty-t2","bg-ants","bg-arty","bg-cata","bg-chain","bg-eggs","bg-hide","bg-jump","bg-match","bg-rope","bg-sand","bg-screws","bg-td","bg-tetris","bg-tower","cata-acorn","cata-blk-glass","cata-blk-stone","cata-blk-wood","cata-bug","cata-bug2","cata-seed","cata-sling","cata-stone","chain-0","chain-1","chain-2","chain-3","chain-4","chain-bird","chain-hole","chain-lane","eggs-1","eggs-2","eggs-stone","hide-egg","hide-leaf","jump-acorn","jump-branch","jump-hero","jump-hero2","jump-lane","jump-leaf","jump-nest","jump-spring","match-0","match-1","match-2","match-3","match-4","match-5","match-dirt","match-sp1","match-sp2","match-sp3","match-sp4","rope-basket","rope-berry","rope-peg","rope-spike","rope-star","sand-gem0","sand-gem1","sand-gem2","sand-mound","sand-open","screws-plank-1","screws-plank-2","screws-plank-3","td-ant","td-bug","td-cannon","td-frost","td-king","td-nest","td-peck","td-shell","td-snail","tetris-b1","tetris-b2","tetris-b3","tetris-b4","tetris-b5","tetris-b6","tetris-b7","tetris-b8","tile-ants","tile-arty","tile-cata","tile-chain","tile-eggs","tile-hide","tile-jump","tile-match","tile-next1","tile-next2","tile-rope","tile-sand","tile-screws","tile-td","tile-tetris","tile-tower","tower-b2","tower-b3","tower-b4","tower-b5","tower-b6","tower-b7","tower-b8","tower-heavy"];
 const TETRIS_LEVELS = [{"n":1,"w":1,"lines":7,"speed":1,"garbage":0,"t3":30,"t2":40,"lim":65,"seed":5031},{"n":2,"w":1,"lines":8,"speed":1,"garbage":0,"t3":30,"t2":45,"lim":70,"seed":5062},{"n":3,"w":1,"lines":9,"speed":1,"garbage":0,"t3":35,"t2":50,"lim":80,"seed":5093},{"n":4,"w":1,"lines":9,"speed":1,"garbage":0,"t3":35,"t2":50,"lim":80,"seed":5124},{"n":5,"w":1,"lines":10,"speed":2,"garbage":0,"t3":35,"t2":55,"lim":80,"seed":5155},{"n":6,"w":1,"lines":11,"speed":2,"garbage":0,"t3":45,"t2":65,"lim":100,"seed":5186},{"n":7,"w":1,"lines":12,"speed":2,"garbage":0,"t3":50,"t2":70,"lim":110,"seed":5217},{"n":8,"w":1,"lines":13,"speed":3,"garbage":22,"t3":50,"t2":75,"lim":110,"seed":5248},{"n":9,"w":2,"lines":14,"speed":3,"garbage":0,"t3":55,"t2":80,"lim":125,"seed":5279},{"n":10,"w":2,"lines":15,"speed":3,"garbage":0,"t3":55,"t2":80,"lim":120,"seed":5310},{"n":11,"w":2,"lines":15,"speed":4,"garbage":0,"t3":55,"t2":80,"lim":125,"seed":5341},{"n":12,"w":2,"lines":16,"speed":4,"garbage":20,"t3":60,"t2":85,"lim":130,"seed":5372},{"n":13,"w":2,"lines":17,"speed":4,"garbage":0,"t3":60,"t2":85,"lim":135,"seed":5403},{"n":14,"w":2,"lines":18,"speed":5,"garbage":0,"t3":70,"t2":100,"lim":150,"seed":5434},{"n":15,"w":2,"lines":19,"speed":5,"garbage":0,"t3":70,"t2":100,"lim":155,"seed":5465},{"n":16,"w":2,"lines":20,"speed":5,"garbage":18,"t3":70,"t2":100,"lim":155,"seed":5496},{"n":17,"w":3,"lines":20,"speed":6,"garbage":0,"t3":70,"t2":105,"lim":160,"seed":5527},{"n":18,"w":3,"lines":21,"speed":6,"garbage":0,"t3":75,"t2":110,"lim":170,"seed":5558},{"n":19,"w":3,"lines":22,"speed":6,"garbage":0,"t3":80,"t2":120,"lim":180,"seed":5589},{"n":20,"w":3,"lines":23,"speed":7,"garbage":16,"t3":75,"t2":110,"lim":170,"seed":5620},{"n":21,"w":3,"lines":24,"speed":7,"garbage":0,"t3":85,"t2":120,"lim":185,"seed":5651},{"n":22,"w":3,"lines":25,"speed":7,"garbage":0,"t3":85,"t2":125,"lim":195,"seed":5682},{"n":23,"w":3,"lines":26,"speed":8,"garbage":0,"t3":90,"t2":130,"lim":200,"seed":5713},{"n":24,"w":3,"lines":26,"speed":8,"garbage":14,"t3":100,"t2":145,"lim":225,"seed":5744},{"n":25,"w":4,"lines":27,"speed":8,"garbage":0,"t3":95,"t2":140,"lim":215,"seed":5775},{"n":26,"w":4,"lines":28,"speed":9,"garbage":0,"t3":100,"t2":145,"lim":225,"seed":5806},{"n":27,"w":4,"lines":29,"speed":9,"garbage":0,"t3":105,"t2":150,"lim":235,"seed":5837},{"n":28,"w":4,"lines":30,"speed":9,"garbage":12,"t3":105,"t2":150,"lim":230,"seed":5868},{"n":29,"w":4,"lines":31,"speed":9,"garbage":0,"t3":110,"t2":155,"lim":245,"seed":5899},{"n":30,"w":4,"lines":32,"speed":10,"garbage":0,"t3":115,"t2":165,"lim":250,"seed":5930},{"n":31,"w":4,"lines":32,"speed":10,"garbage":0,"t3":110,"t2":155,"lim":245,"seed":5961},{"n":32,"w":4,"lines":33,"speed":10,"garbage":10,"t3":110,"t2":155,"lim":245,"seed":5992},{"n":33,"w":5,"lines":34,"speed":11,"garbage":0,"t3":120,"t2":170,"lim":265,"seed":6023},{"n":34,"w":5,"lines":35,"speed":11,"garbage":0,"t3":125,"t2":180,"lim":275,"seed":6054},{"n":35,"w":5,"lines":36,"speed":11,"garbage":0,"t3":120,"t2":170,"lim":265,"seed":6085},{"n":36,"w":5,"lines":37,"speed":12,"garbage":10,"t3":125,"t2":180,"lim":280,"seed":6116},{"n":37,"w":5,"lines":37,"speed":12,"garbage":0,"t3":130,"t2":185,"lim":290,"seed":6147},{"n":38,"w":5,"lines":38,"speed":12,"garbage":0,"t3":130,"t2":185,"lim":290,"seed":6178},{"n":39,"w":5,"lines":39,"speed":13,"garbage":0,"t3":135,"t2":195,"lim":300,"seed":6209},{"n":40,"w":5,"lines":40,"speed":13,"garbage":10,"t3":125,"t2":180,"lim":280,"seed":6240}];
 const ROPE_LEVELS = [{"W":10,"H":14,"berry":[4.25,5.5],"nest":[3.5,11.5],"ropes":[[2.25,1.75,5.25]],"stars":[[1.75,7],[1,7],[3.75,6.75]],"spikes":[],"sol":[[0,2]]},{"W":10,"H":14,"berry":[3.5,4.75],"nest":[3,10],"ropes":[[6,2.5,4.75]],"stars":[[6,7.25],[8.25,6.5],[4.5,7]],"spikes":[],"sol":[[0,2.8]]},{"W":10,"H":14,"berry":[3.5,6.25],"nest":[5,10.75],"ropes":[[4.75,1.5,5.75]],"stars":[[4.25,7.25],[5.75,7.25],[5.25,7.25]],"spikes":[],"sol":[[0,2]]},{"W":10,"H":14,"berry":[5.25,4.25],"nest":[2.5,10.5],"ropes":[[1,1,5.75]],"stars":[[2.25,6.75],[0.5,6.75],[2,6.5]],"spikes":[],"sol":[[0,2.4]]},{"W":10,"H":14,"berry":[5.75,5.5],"nest":[6.75,11.5],"ropes":[[3,1.75,5.75]],"stars":[[2.75,7.5],[0.75,7],[4.75,7.25]],"spikes":[],"sol":[[0,2.8]]},{"W":10,"H":14,"berry":[6.75,4.25],"nest":[6.5,10],"ropes":[[8.5,1.25,3.75]],"stars":[[8.75,5],[9,5],[7.75,5]],"spikes":[],"sol":[[0,2]]},{"W":10,"H":14,"berry":[5.25,4.25],"nest":[2.75,11.75],"ropes":[[1.25,1.5,6]],"stars":[[2,7.5],[0.5,7.5],[2.75,7.25]],"spikes":[],"sol":[[0,2.4]]},{"W":10,"H":14,"berry":[3.5,5.25],"nest":[4.5,11.75],"ropes":[[6.25,2.25,4.25]],"stars":[[7.25,6.5],[7.75,6.25],[4.5,6]],"spikes":[],"sol":[[0,2]]},{"W":10,"H":14,"berry":[5,5.75],"nest":[1.75,12],"ropes":[[1.5,1.75,5.75]],"stars":[[3,7.25],[0.75,7.25],[1,7.5]],"spikes":[],"sol":[[0,1.2]]},{"W":10,"H":14,"berry":[3.5,6],"nest":[5.5,12.5],"ropes":[[7.5,2,6]],"stars":[[7.25,8],[9,7.75],[5.75,7.75]],"spikes":[],"sol":[[0,2.4]]},{"W":10,"H":14,"berry":[5,7],"nest":[5.5,12.5],"ropes":[[3.25,2.5,6]],"stars":[[3.25,8.5],[1.5,8.25],[4,8.5]],"spikes":[],"sol":[[0,2.8]]},{"W":10,"H":14,"berry":[3.25,5.75],"nest":[3,12.5],"ropes":[[6.25,2.25,6]],"stars":[[5.25,8.25],[9,7.5],[6.25,8.25]],"spikes":[],"sol":[[0,2.8]]},{"W":10,"H":14,"berry":[6,4.25],"nest":[5.25,10.5],"ropes":[[7.25,1.75,4]],"stars":[[7.25,5.75],[8.5,5.5],[6.75,5.75]],"spikes":[],"sol":[[0,2.4]]},{"W":10,"H":14,"berry":[3.25,4.25],"nest":[3.5,11.75],"ropes":[[1.5,0.5,5]],"stars":[[1.75,5.5],[0.75,5.5],[2.5,5.75]],"spikes":[],"sol":[[0,2]]},{"W":10,"H":14,"berry":[7,6.5],"nest":[8.25,11.25],"ropes":[[8.75,1.75,5.5]],"stars":[[8.25,7.25],[9.5,7.25],[8.5,7.25]],"spikes":[],"sol":[[0,1.2]]},{"W":10,"H":14,"berry":[6.5,5.75],"nest":[1.75,10.25],"ropes":[[3.25,1,6.75]],"stars":[[5.5,7.25],[2.25,7.75],[0.75,7.25]],"spikes":[],"sol":[[0,1.6]]},{"W":10,"H":14,"berry":[7,4.75],"nest":[2.5,10.5],"ropes":[[1.25,1,7.25]],"stars":[[3,8.25],[0.5,8],[2.75,8]],"spikes":[[1,10,0.55]],"sol":[[0,1.2]]},{"W":10,"H":14,"berry":[3.75,4.75],"nest":[3.75,12.25],"ropes":[[5.5,0.75,5.5]],"stars":[[5.5,6.25],[7.25,6],[4.75,6.5]],"spikes":[[5,10.5,0.55]],"sol":[[0,2.8]]},{"W":10,"H":14,"berry":[5,6.75],"nest":[5.25,12],"ropes":[[5.5,1,7]],"stars":[[5.25,8],[6,8],[5.5,8]],"spikes":[[8,10,0.55]],"sol":[[0,0.8]]},{"W":10,"H":14,"berry":[4.5,4.75],"nest":[2,11],"ropes":[[1.75,0.75,5.75]],"stars":[[2,6.5],[0.75,6.5],[2.75,6.5]],"spikes":[[6,10.25,0.55]],"sol":[[0,1.2]]},{"W":10,"H":14,"berry":[5.75,5],"nest":[7.25,12],"ropes":[[5,2.5,3.5]],"stars":[[5,6],[4.25,6],[5.5,6.25]],"spikes":[],"sol":[[0,2.4]]},{"W":10,"H":14,"berry":[6,4.75],"nest":[4,10.75],"ropes":[[3.75,2.25,4.75]],"stars":[[5.25,6.75],[2.25,6.75],[1.75,6.5]],"spikes":[],"sol":[[0,2]]},{"W":10,"H":14,"berry":[6.75,4.75],"nest":[3,10.75],"ropes":[[4.75,2.5,4]],"stars":[[6.25,6.25],[3.5,6.25],[2.75,6.25]],"spikes":[],"sol":[[0,1.6]]},{"W":10,"H":14,"berry":[6.5,4.5],"nest":[3.75,11],"ropes":[[4.75,0.5,5]],"stars":[[5.75,5.5],[3.75,5.5],[3,6.5]],"spikes":[],"sol":[[0,1.6]]},{"W":10,"H":14,"berry":[5.5,6.25],"nest":[5.75,11.5],"ropes":[[8.5,1.75,6.75]],"stars":[[7.25,8.5],[9.5,8.25],[8,8.5]],"spikes":[],"sol":[[0,2.8]]},{"W":10,"H":14,"berry":[5.25,4.25],"nest":[7.25,12.5],"ropes":[[7.75,0.5,6]],"stars":[[6.5,6.25],[9.5,6.25],[8.75,7.25]],"spikes":[],"sol":[[0,2]]},{"W":10,"H":14,"berry":[5.25,6.5],"nest":[6,12.25],"ropes":[[9,0.75,8.25]],"stars":[[7,8.75],[9.5,8.75],[8.5,9]],"spikes":[],"sol":[[0,2.8]]},{"W":10,"H":14,"berry":[4.25,4.5],"nest":[7.25,11.25],"ropes":[[6.25,2.25,4]],"stars":[[5.25,6.25],[7.75,6],[8.25,6.5]],"spikes":[],"sol":[[0,1.6]]},{"W":10,"H":14,"berry":[6.5,5.75],"nest":[7.5,11.25],"ropes":[[6,0.75,6.25]],"stars":[[6,7],[5.5,7],[6.25,7]],"spikes":[],"sol":[[0,3.2]]},{"W":10,"H":14,"berry":[4.75,5],"nest":[2.75,11.75],"ropes":[[1.75,1.75,4.75]],"stars":[[0.75,6.5],[1.5,6.5],[2.5,6.5]],"spikes":[[7.25,8,0.55],[5.75,7.25,0.55]],"sol":[[0,2]]},{"W":10,"H":14,"berry":[6.25,4.75],"nest":[6.5,11.5],"ropes":[[3,0.5,6]],"stars":[[2.75,6.5],[1,6.25],[5,6.25]],"spikes":[[3.75,10.25,0.55],[9,11.25,0.55]],"sol":[[0,2.8]]},{"W":10,"H":14,"berry":[4.75,6],"nest":[3,12],"ropes":[[3,1.5,5]],"stars":[[3.5,6.5],[1.75,6.25],[2.25,7]],"spikes":[[4.25,7.5,0.55]],"sol":[[0,2]]},{"W":10,"H":14,"berry":[5.75,6],"nest":[7.25,12],"ropes":[[8.5,2,5.5]],"stars":[[7.5,7.5],[9.5,7.25],[8.75,7.75]],"spikes":[[7.25,10.25,0.55]],"sol":[[0,2]]},{"W":10,"H":14,"berry":[4,5.5],"nest":[7.75,12],"ropes":[[6.5,1.25,5.75]],"stars":[[5.5,7],[8.25,6.75],[8.25,7.25]],"spikes":[[8.75,11.25,0.55]],"sol":[[0,2]]},{"W":10,"H":14,"berry":[6.5,4.75],"nest":[8,12.25],"ropes":[[7.5,1,5.25]],"stars":[[7.25,6.25],[8.25,6.25],[8,7]],"spikes":[[3,7.75,0.55]],"sol":[[0,2]]},{"W":10,"H":14,"berry":[4,6.75],"nest":[3.25,12.25],"ropes":[[8.5,1.5,7.75],[6.5,2,5.75]],"stars":[[7,7.75],[8.5,7.5],[5,7.5]],"spikes":[],"sol":[[0,0],[1,2.8]]},{"W":10,"H":14,"berry":[4.75,4],"nest":[6.5,11.25],"ropes":[[8.5,2,5.25],[8.5,1.75,5]],"stars":[[7.25,7.25],[9.5,7],[7,7]],"spikes":[],"sol":[[0,0],[1,2.4]]},{"W":10,"H":14,"berry":[4.25,4],"nest":[7,10.25],"ropes":[[8.5,0.75,5.75],[9,0.75,7]],"stars":[[7.25,6.5],[9.5,6.25],[7.5,6.25]],"spikes":[],"sol":[[0,1.2],[1,2.4]]},{"W":10,"H":14,"berry":[4.75,4.5],"nest":[8,10.25],"ropes":[[9,1.5,5.75],[7.25,2,4]],"stars":[[8,6],[8.25,6],[5.75,5.75]],"spikes":[],"sol":[[0,0],[1,1.2]]},{"W":10,"H":14,"berry":[4,6.75],"nest":[2,11.75],"ropes":[[2,1.75,6],[3,2.25,5]],"stars":[[2.75,7.25],[1.75,7.25],[2.75,7.75]],"spikes":[],"sol":[[0,0],[1,1.2]]},{"W":10,"H":14,"berry":[3,5.5],"nest":[4.5,10.25],"ropes":[[7,2.25,6.25],[6.75,2.25,5.75]],"stars":[[6.5,8],[9.25,7.25],[5,7.75]],"spikes":[],"sol":[[0,0],[1,2.4]]},{"W":10,"H":14,"berry":[6,5.25],"nest":[6,12.5],"ropes":[[4,1,5]],"stars":[[3.75,6],[2.5,5.75],[5,6]],"spikes":[[3.75,9,0.55],[7.25,10.25,0.55],[4.5,10.75,0.55]],"sol":[[0,2.4]]},{"W":10,"H":14,"berry":[6.25,6.25],"nest":[3.5,11.25],"ropes":[[5,1,6.5],[3.5,2,6.25]],"stars":[[5.5,7.5],[3.5,7.25],[3,8.25]],"spikes":[],"sol":[[0,1.2],[1,2.4]]},{"W":10,"H":14,"berry":[6,5],"nest":[8.25,12.5],"ropes":[[8,0.5,5.75]],"stars":[[7.25,6.25],[9.5,6],[8.5,7.25]],"spikes":[[6,9.25,0.55],[3.25,9.75,0.55]],"sol":[[0,2]]},{"W":10,"H":14,"berry":[4.75,5.25],"nest":[3.5,10.25],"ropes":[[4.75,2,4.5],[5.75,2.5,4]],"stars":[[5.5,6.5],[5.25,6.5],[4.25,6.5]],"spikes":[],"sol":[[1,0.4],[0,2]]},{"W":10,"H":14,"berry":[4.5,5.75],"nest":[6.25,11.25],"ropes":[[8,1,6.5],[6.25,1,5.75]],"stars":[[6.5,7.25],[9.25,7.25],[7.25,7.5]],"spikes":[],"sol":[[1,0],[0,2.4]]},{"W":10,"H":14,"berry":[6,6.75],"nest":[5.75,10.5],"ropes":[[1.75,1.5,7.5],[4,2,6.75]],"stars":[[3.25,8.75],[0.75,8],[3.5,8.75]],"spikes":[],"sol":[[0,0.8],[1,2.8]]},{"W":10,"H":14,"berry":[5,6.5],"nest":[7.25,11.25],"ropes":[[5.5,1.75,6.25],[7.75,2.25,5.5]],"stars":[[7,7.75],[8,7.75],[7.5,7.75]],"spikes":[[6.25,9.75,0.55]],"sol":[[0,0],[1,2]]},{"W":10,"H":14,"berry":[3.5,6.5],"nest":[7.5,12.5],"ropes":[[9,1.75,7.5],[7.25,2.25,6]],"stars":[[7.5,9.25],[9.5,9.25],[7.75,9]],"spikes":[],"sol":[[1,0],[0,1.2]]},{"W":10,"H":14,"berry":[5.5,6.5],"nest":[3,11.25],"ropes":[[5.25,0.75,7],[8.75,0.75,7.75]],"stars":[[6.5,7.5],[7.25,7.5],[4.75,7.75]],"spikes":[],"sol":[[1,1.2],[0,2.4]]},{"W":10,"H":14,"berry":[4.75,6.25],"nest":[4.75,11.5],"ropes":[[5.25,1.5,5.5],[3,1.5,5.25]],"stars":[[3.5,6.75],[2.25,6.75],[3,6.75]],"spikes":[],"sol":[[0,0],[1,2.4]]},{"W":10,"H":14,"berry":[3.5,5.25],"nest":[5.5,11],"ropes":[[6.75,1.5,6],[8,1.75,6.75]],"stars":[[7,8.5],[9.5,8.25],[6.5,8.25]],"spikes":[],"sol":[[0,0],[1,2.8]]},{"W":10,"H":14,"berry":[5.75,4.75],"nest":[4.25,12],"ropes":[[8,2.5,4.75],[8.5,2.25,5.25]],"stars":[[7.75,7.25],[9.5,7],[7.25,7.25]],"spikes":[],"sol":[[0,2.4],[1,2.4]]},{"W":10,"H":14,"berry":[5.75,6.25],"nest":[2.75,12.25],"ropes":[[1.25,1.75,7.75],[4.75,1.5,5.5]],"stars":[[2.75,9.5],[0.5,9.25],[2.5,9.5]],"spikes":[],"sol":[[1,0],[0,2.4]]},{"W":10,"H":14,"berry":[3.25,6],"nest":[2.5,10.25],"ropes":[[5.5,1.25,6.5],[1.5,0.5,7.25]],"stars":[[1.75,7.75],[0.5,7.75],[2,7.75]],"spikes":[],"sol":[[0,0],[1,2.4]]},{"W":10,"H":14,"berry":[5.25,4.5],"nest":[3,11.5],"ropes":[[5.5,1.25,4.75],[2.25,0.75,6.25]],"stars":[[4.75,5.75],[3.75,5.75],[4,6.75]],"spikes":[[7.5,10,0.55]],"sol":[[0,0.8],[1,0.8]]},{"W":10,"H":14,"berry":[6.75,6.25],"nest":[7,11.5],"ropes":[[7.25,2,5],[5.5,2,5.75]],"stars":[[6.5,7.75],[4.75,7.75],[5.25,7.75]],"spikes":[],"sol":[[0,0],[1,2.4]]},{"W":10,"H":14,"berry":[5.25,4.25],"nest":[3.75,10.75],"ropes":[[2,0.75,5.75],[6.5,1.75,3.5]],"stars":[[3.5,6.25],[0.5,6.25],[3.25,6.25]],"spikes":[],"sol":[[1,0],[0,2.4]]},{"W":10,"H":14,"berry":[4.75,5.5],"nest":[4,11],"ropes":[[8,2,6.25],[2.5,1.25,5.75]],"stars":[[2.25,7],[0.75,6.75],[4,6.75]],"spikes":[],"sol":[[0,0],[1,2.4]]},{"W":10,"H":14,"berry":[4.25,7],"nest":[6,10.5],"ropes":[[1.5,1,7.5],[3.75,1.75,6.5]],"stars":[[2.75,8.25],[1.75,8],[4.25,8.25]],"spikes":[[8,7.5,0.55]],"sol":[[0,0.8],[1,2.4]]},{"W":10,"H":14,"berry":[3.25,5.75],"nest":[6,11.75],"ropes":[[5.5,2.5,5.25],[5,1.5,5.5]],"stars":[[4,7],[6.25,6.75],[6.5,7]],"spikes":[[4.25,10,0.55]],"sol":[[0,0],[1,2]]},{"W":10,"H":14,"berry":[7,6.5],"nest":[6.75,12.25],"ropes":[[5.25,1.75,5.5],[6,2.25,5.25],[1.75,1.75,8]],"stars":[[4.25,7.25],[3.25,6.75],[6,7.25]],"spikes":[],"sol":[[0,0],[1,2.4],[2,2.4]]},{"W":10,"H":14,"berry":[4.75,6.75],"nest":[4,10.5],"ropes":[[2.25,1.25,7],[6.25,0.75,6.5]],"stars":[[4,8],[1,8.25],[1.75,8.25]],"spikes":[],"sol":[[1,0],[0,2.8]]},{"W":10,"H":14,"berry":[5.75,4.25],"nest":[5,11.5],"ropes":[[8.5,1.5,5.5],[3.25,2,4.75]],"stars":[[3.75,6.75],[0.75,6],[3.25,7]],"spikes":[],"sol":[[0,0],[1,2.4]]},{"W":10,"H":14,"berry":[5.5,6.25],"nest":[2,12],"ropes":[[2.5,0.5,7.75],[5.25,0.75,7]],"stars":[[4.5,7.75],[3.25,7.5],[2.25,8.25]],"spikes":[[1,7,0.55]],"sol":[[1,1.2],[0,2.4]]},{"W":10,"H":14,"berry":[6,5.5],"nest":[1.75,11.5],"ropes":[[5.25,1.75,5],[8.5,2,5]],"stars":[[7,6.5],[6.75,6.5],[4,6.75]],"spikes":[],"sol":[[1,0.8],[0,2]]},{"W":10,"H":14,"berry":[5.5,5],"nest":[7.25,12],"ropes":[[2.5,1.25,6.25],[2,0.75,6.75]],"stars":[[2.75,7.5],[0.5,7.25],[3.75,7.5]],"spikes":[],"sol":[[0,2.8],[1,2.8]]},{"W":10,"H":14,"berry":[6.25,4.5],"nest":[1.75,10.25],"ropes":[[2.75,2,5.5],[5.5,2.5,2.75]],"stars":[[4.5,5],[3,7.5],[2.25,7.5]],"spikes":[[4.5,10.75,0.55],[4.75,10.75,0.55]],"sol":[[1,0.8],[0,1.2]]},{"W":10,"H":14,"berry":[6,5.75],"nest":[5.75,12.5],"ropes":[[8.75,1.75,6],[8.75,1,6.25],[6,2,5.25]],"stars":[[7.75,7],[8,6.75],[6.75,7]],"spikes":[],"sol":[[0,0],[1,0.8],[2,1.6]]},{"W":10,"H":14,"berry":[3,5.25],"nest":[8,10.75],"ropes":[[3,0.75,5],[8.25,1.75,7.25]],"stars":[[4.25,5.5],[5.5,5.25],[5,8.25]],"spikes":[[8.25,8,0.55]],"sol":[[0,2],[1,2.8]]},{"W":10,"H":14,"berry":[6.75,5.5],"nest":[4.5,12.25],"ropes":[[1.25,2.5,7.75],[3.25,1.75,5.75]],"stars":[[3.5,7.5],[0.5,10],[3.5,9.75]],"spikes":[[8.75,10.5,0.55]],"sol":[[1,1.2],[0,2.8]]},{"W":10,"H":14,"berry":[4.25,6],"nest":[4.25,10.75],"ropes":[[7.5,1,7],[4,1,6.25]],"stars":[[5.5,7],[6,7],[4.5,7.25]],"spikes":[[8.5,10,0.55],[2.25,8,0.55],[3.25,11,0.55]],"sol":[[0,0.8],[1,1.6]]},{"W":10,"H":14,"berry":[3.25,4.75],"nest":[8.5,11.25],"ropes":[[9,1.5,6.75],[6.5,1,5.25],[3.25,1,4.75]],"stars":[[5.75,5],[4.75,5.5],[4.25,5.75]],"spikes":[[3.75,8.75,0.55]],"sol":[[0,0],[2,1.2],[1,1.6]]},{"W":10,"H":14,"berry":[6.5,4.5],"nest":[7.75,11.75],"ropes":[[5,1.25,4.25],[3.25,0.75,6.5]],"stars":[[3.75,7.25],[0.5,6.75],[4.5,7.25]],"spikes":[[6.25,7.25,0.55]],"sol":[[0,0.4],[1,3.2]]},{"W":10,"H":14,"berry":[6.5,6.75],"nest":[3.25,11],"ropes":[[7.25,1.75,6.5],[1.25,2.5,7.5],[5.5,1.75,6.25]],"stars":[[4.75,7.5],[4,7.25],[6.25,8]],"spikes":[],"sol":[[0,0],[1,0.4],[2,1.6]]},{"W":10,"H":14,"berry":[6.5,6.75],"nest":[7.25,10.5],"ropes":[[8.75,1.25,7],[4.25,1.75,6.5],[8.25,1.5,6]],"stars":[[8,7.5],[9.5,7.5],[7.5,7.5]],"spikes":[],"sol":[[0,0],[1,0],[2,2.4]]},{"W":10,"H":14,"berry":[3.75,4.5],"nest":[2,12.5],"ropes":[[1.25,2,4],[4.5,1,4],[2,1.75,3.5]],"stars":[[2.5,5],[0.5,6],[2,6]],"spikes":[],"sol":[[1,0],[2,0.4],[0,0.8]]},{"W":10,"H":14,"berry":[4.75,6.25],"nest":[5.5,11.5],"ropes":[[2.5,2.5,5.75],[1.5,2,6.75],[5.5,2,5.75]],"stars":[[3.75,7.25],[3.25,7.25],[5,7.75]],"spikes":[[2,10.5,0.55]],"sol":[[0,0],[1,1.2],[2,2]]},{"W":10,"H":14,"berry":[6.5,5.75],"nest":[8.5,11.75],"ropes":[[7,0.75,5.25],[3.5,0.75,6],[8.75,0.5,6]],"stars":[[7.75,6.25],[9.25,6.5],[8.25,6.5]],"spikes":[[3.75,8.5,0.55]],"sol":[[0,0],[1,0],[2,0.8]]},{"W":10,"H":14,"berry":[5.75,4.5],"nest":[5.5,11.5],"ropes":[[3.5,2,4.5],[4.5,2.25,3.25]],"stars":[[3.5,5.75],[2.5,6.5],[4.75,6.25]],"spikes":[[8,10.5,0.55],[5.75,10.5,0.55]],"sol":[[1,0.8],[0,3.2]]},{"W":10,"H":14,"berry":[6,6.25],"nest":[6.75,11.25],"ropes":[[6.5,1.25,6],[1.5,1.75,7.25],[3.75,2.25,5]],"stars":[[4.75,7],[1.75,7],[4,7.25]],"spikes":[],"sol":[[0,0],[1,0],[2,2.8]]},{"W":10,"H":14,"berry":[4.75,5.25],"nest":[7.25,12],"ropes":[[3.75,0.5,5.75],[1,2,6.25],[2.25,0.75,5.5]],"stars":[[2.25,6],[1.75,6],[5.75,6]],"spikes":[],"sol":[[1,0.8],[2,0.8],[0,2.8]]},{"W":10,"H":14,"berry":[5.5,6],"nest":[6.5,12],"ropes":[[2.5,2.25,6],[6,1.75,5.25],[2.5,1.25,6.5]],"stars":[[2.75,8.25],[0.75,8],[3.75,8]],"spikes":[],"sol":[[0,0],[1,0],[2,2.8]]},{"W":10,"H":14,"berry":[6.75,6.5],"nest":[6.25,11],"ropes":[[4.75,0.75,7.25],[6,1.75,5.5],[2,0.75,8.5]],"stars":[[5.25,7.25],[3.5,6.75],[6.25,7.75]],"spikes":[[7.75,11,0.55],[7.5,11.5,0.55]],"sol":[[0,0],[1,2.4],[2,2.4]]},{"W":10,"H":14,"berry":[4.25,4.75],"nest":[3.5,10.75],"ropes":[[3.25,2.5,4],[7.5,1.75,5.75],[6.5,2.5,4.25]],"stars":[[5.5,6],[8,6.5],[6.25,6.75]],"spikes":[[5.75,10,0.55]],"sol":[[0,0],[1,0],[2,2.4]]},{"W":10,"H":14,"berry":[5.5,7],"nest":[6.5,10.5],"ropes":[[4.5,1.25,7.25],[7.25,1.25,7],[2.5,1,8]],"stars":[[4.5,8.5],[2.5,8.25],[4,8.5]],"spikes":[[6.5,7.5,0.55]],"sol":[[1,0],[2,0.8],[0,2.8]]},{"W":10,"H":14,"berry":[6.5,5],"nest":[3.75,12.25],"ropes":[[4.5,1,5.25],[3.75,1.25,6],[4,1,5.25]],"stars":[[4.75,6.25],[1.75,6.75],[2,7.5]],"spikes":[[4,7.5,0.55]],"sol":[[0,0],[2,0.8],[1,2]]},{"W":10,"H":14,"berry":[5,6.25],"nest":[4,11.25],"ropes":[[5.5,1.5,5],[6.75,2.25,5.25],[8,2.5,5.25]],"stars":[[6.75,6.75],[8,7.25],[5.75,7.5]],"spikes":[[4,10.5,0.55]],"sol":[[0,0.8],[2,1.2],[1,2.8]]},{"W":10,"H":14,"berry":[6,4.25],"nest":[2.5,11.25],"ropes":[[6,0.75,4.75],[1.5,2,6],[1.75,2.5,5.75]],"stars":[[2.25,8],[0.5,7.75],[3.25,7.5]],"spikes":[[7,9.75,0.55],[1.5,10,0.55]],"sol":[[0,0],[1,0.8],[2,2.4]]},{"W":10,"H":14,"berry":[3.5,6],"nest":[7.5,10.5],"ropes":[[8.5,0.5,8.5],[8.75,1,7.5],[3,1.75,5.75]],"stars":[[5.5,7],[9.25,8.75],[7.75,9]],"spikes":[[2,7.5,0.55],[4.25,9.5,0.55],[4.25,8,0.55]],"sol":[[0,0],[2,0.8],[1,1.6]]}];
@@ -880,12 +881,27 @@ const NestLink = (() => {
     king: { hp: 1800, spd: 0.6, rew: 40, leak: 5, cost: 999, inc: 0 }
   };
   const SENDS = ['bug', 'ant', 'snail', 'shell'];
+  // מגדלים: ציפורים (peck, frost, chick, bee, dragon) ותותחים (cannon, gatling, tesla, mortar, sniper, laser)
+  // שדות: splash=רדיוס פיצוץ, slow=האטה, burn/burnT=נזק מתמשך (אש/רעל), chain=קפיצות ברק, minR=טווח מינימלי,
+  // aim: 'first' (ברירת מחדל) | 'strong' (הכי חזק) | 'fresh' (מי שעוד לא מורעל), ramp=נזק עולה על אותה מטרה, income=זרעים כל cd שניות
   const TOWERS = {
     peck: { cost: 30, dmg: 8, cd: 0.5, range: 2.2, splash: 0, slow: 0 },
     cannon: { cost: 55, dmg: 16, cd: 1.2, range: 2.5, splash: 1.0, slow: 0 },
-    frost: { cost: 45, dmg: 3, cd: 0.7, range: 2.0, splash: 0, slow: 0.45 }
+    frost: { cost: 45, dmg: 3, cd: 0.7, range: 2.0, splash: 0, slow: 0.45 },
+    chick: { cost: 60, dmg: 0, cd: 8, range: 0, income: 5 },
+    gatling: { cost: 40, dmg: 3.2, cd: 0.2, range: 1.9 },
+    bee: { cost: 50, dmg: 3, cd: 0.8, range: 2.1, burn: 7, burnT: 3, aim: 'fresh' },
+    tesla: { cost: 65, dmg: 12, cd: 0.9, range: 2.3, chain: 3 },
+    mortar: { cost: 75, dmg: 20, cd: 2.4, range: 3.8, minR: 1.3, splash: 1.2 },
+    dragon: { cost: 85, dmg: 7, cd: 0.45, range: 2.0, splash: 0.8, burn: 4, burnT: 2 },
+    sniper: { cost: 85, dmg: 55, cd: 2.0, range: 4.6, aim: 'strong' },
+    laser: { cost: 90, dmg: 6, cd: 0.3, range: 2.4, ramp: 0.25 }
   };
-  const TYPES = ['peck', 'cannon', 'frost'];
+  const TYPES = ['peck', 'frost', 'chick', 'bee', 'dragon', 'cannon', 'gatling', 'tesla', 'mortar', 'sniper', 'laser'];
+  const BIRDS = ['peck', 'frost', 'chick', 'bee', 'dragon'];
+  // באיזה שלב בקמפיין נפתח כל מגדל (בקרבות — הכל פתוח)
+  const UNLOCK = { peck: 1, cannon: 1, frost: 1, chick: 3, gatling: 5, bee: 7, tesla: 10, mortar: 13, dragon: 16, sniper: 19, laser: 22 };
+  const twIncome = tw => Math.round(TOWERS[tw.type].income * (1 + 0.6 * (tw.lv - 1)));
   const upCost = (tw) => Math.round(TOWERS[tw.type].cost * 0.8 * (tw.lv));
   const MAXLV = 3;
   function create(mapId, opt) {
@@ -910,6 +926,7 @@ const NestLink = (() => {
     w.ev.push('potion:' + kind); return true;
   }
   function dmg(w, e, n) { e.hp -= n; if (e.hp <= 0 && !e.dead) { e.dead = true; w.seeds += Math.round(KINDS[e.kind].rew * (w.rewScale == null ? 1 : e.rm)); w.killed++; w.ev.push('kill'); } }
+  function burnOn(e, T, tw) { e.burn = Math.max(e.burn || 0, T.burn * (1 + 0.5 * (tw.lv - 1))); e.burnT = Math.max(e.burnT || 0, T.burnT); }
   function step(w, dt) {
     dt = dt || DT; if (w.over) return; w.t += dt; w.ev = w.ev.length > 40 ? [] : w.ev;
     // הכנסה
@@ -923,7 +940,8 @@ const NestLink = (() => {
     }
     // תנועת אויבים
     for (const e of w.enemies) {
-      if (e.dead) continue; if (e.frozen > 0) { e.frozen -= dt; continue; }
+      if (e.dead) continue; if (e.burnT > 0) { e.burnT -= dt; dmg(w, e, e.burn * dt); if (e.dead) continue; }
+      if (e.frozen > 0) { e.frozen -= dt; continue; }
       if (e.slowT > 0) { e.slowT -= dt; if (e.slowT <= 0) e.slow = 0; }
       e.d += KINDS[e.kind].spd * (1 - e.slow) * dt;
       if (e.d >= w.m.total) { e.dead = true; e.leak = true; w.lives -= KINDS[e.kind].leak; w.leaked += KINDS[e.kind].leak; w.ev.push('leak'); }
@@ -931,12 +949,21 @@ const NestLink = (() => {
     // מגדלים
     const pos = new Map(); for (const e of w.enemies) if (!e.dead) pos.set(e, posAt(w.m, e.d));
     for (const tw of w.towers) {
-      tw.cd -= dt; if (tw.cd > 0) continue; const T = TOWERS[tw.type], R = twRange(tw), cx = tw.x + 0.5, cy = tw.y + 0.5; let best = null, bd = -1;
-      for (const [e, p] of pos) { if (e.dead) continue; if (Math.hypot(p[0] - cx, p[1] - cy) <= R && e.d > bd) { bd = e.d; best = e; } }
-      if (!best) continue; tw.cd = T.cd; const bp = pos.get(best); tw.aim = [bp[0], bp[1]]; tw.shot = 0.12;
-      const D = twDmg(tw);
-      if (T.splash) { for (const [e, p] of pos) if (!e.dead && Math.hypot(p[0] - bp[0], p[1] - bp[1]) <= T.splash) dmg(w, e, D); w.ev.push('boom'); }
-      else { dmg(w, best, D); if (T.slow) { best.slow = Math.max(best.slow, T.slow + 0.05 * (tw.lv - 1)); best.slowT = 1.5; } w.ev.push('shot'); }
+      tw.cd -= dt; if (tw.cd > 0) continue; const T = TOWERS[tw.type];
+      if (T.income) { tw.cd = T.cd; const g = twIncome(tw); w.seeds += g; tw.shot = 0.12; tw.aim = null; w.ev.push('egg'); continue; }
+      const R = twRange(tw), cx = tw.x + 0.5, cy = tw.y + 0.5, mr = T.minR || 0; let best = null, bd = -Infinity;
+      for (const [e, p] of pos) { if (e.dead) continue; const dd = Math.hypot(p[0] - cx, p[1] - cy); if (dd > R || dd < mr) continue;
+        const sc = T.aim === 'strong' ? e.hp * 1000 + e.d : T.aim === 'fresh' ? (e.burnT > 0.5 ? 0 : 1e6) + e.d : e.d; if (sc > bd) { bd = sc; best = e; } }
+      if (!best) { tw.lock = 0; continue; } tw.cd = T.cd; const bp = pos.get(best); tw.aim = [bp[0], bp[1]]; tw.shot = 0.12; tw.hits = null;
+      let D = twDmg(tw);
+      if (T.ramp) { tw.ramp = tw.lock === best.id ? Math.min(3, (tw.ramp || 1) + T.ramp) : 1; tw.lock = best.id; D *= tw.ramp; }
+      if (T.splash) { for (const [e, p] of pos) if (!e.dead && Math.hypot(p[0] - bp[0], p[1] - bp[1]) <= T.splash) { dmg(w, e, D); if (T.burn) burnOn(e, T, tw); } w.ev.push('boom'); }
+      else if (T.chain) {
+        const hit = [best], hits = [bp]; let cur = best, cp = bp, dd = D; dmg(w, best, dd);
+        for (let k = 1; k < T.chain + (tw.lv - 1); k++) { let nx = null, nd = 1.6; for (const [e, p] of pos) { if (e.dead || hit.includes(e)) continue; const q = Math.hypot(p[0] - cp[0], p[1] - cp[1]); if (q < nd) { nd = q; nx = e; } } if (!nx) break; dd *= 0.75; hit.push(nx); cp = pos.get(nx); hits.push(cp); dmg(w, nx, dd); }
+        tw.hits = hits; w.ev.push('zap');
+      }
+      else { dmg(w, best, D); if (T.slow) { best.slow = Math.max(best.slow, T.slow + 0.05 * (tw.lv - 1)); best.slowT = 1.5; } if (T.burn) burnOn(best, T, tw); w.ev.push('shot'); }
     }
     w.enemies = w.enemies.filter(e => !e.dead || (e.leak && false));
     if (w.lives <= 0) { w.over = true; w.won = false; w.ev.push('lost'); }
@@ -998,7 +1025,7 @@ const NestLink = (() => {
   const pressureDue = t => { if (t <= 75) return 0; let k = 0; while ((t - 75) >= (k + 1) * 6 / (1 + (t - 75) / 45) && k < 300) k++; return k; };
   function duelHp(t) { return 1 + t / 70; }
   const pressureKind = t => t < 110 ? 'bug' : t < 160 ? 'snail' : t < 220 ? 'shell' : 'shell';
-  const api = { DT, MAPS, KINDS, SENDS, TOWERS, TYPES, MAXLV, create, canBuild, build, upgrade, sell, upCost, twDmg, twRange, spawn, send, sendCost, potion, step, startWave, campaignLevel, CAL, posAt, botThink, bestCell, BOTS, pressureDue, duelHp, pressureKind };
+  const api = { DT, MAPS, KINDS, SENDS, TOWERS, TYPES, BIRDS, UNLOCK, twIncome, MAXLV, create, canBuild, build, upgrade, sell, upCost, twDmg, twRange, spawn, send, sendCost, potion, step, startWave, campaignLevel, CAL, posAt, botThink, bestCell, BOTS, pressureDue, duelHp, pressureKind };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.TDEngine = api;
 })(typeof self !== 'undefined' ? self : this);
 
@@ -1938,6 +1965,8 @@ ar: {
     ar: { td_nomoney: 'لا توجد بذور كافية', td_goal: 'اختر برجاً واضغط على مربع فارغ. دافع عن العش من الحشرات!', td_duel_help: 'ابنِ أبراجاً وأرسل حشرات إلى خصمك. من يخسر عشه يخسر.', td_two_help: 'كل لاعب في نصفه: ابنِ أبراجاً وأرسل حشرات إلى الجانب الآخر.' }
   };
   for (const l in A) Object.assign(LANG[l], A[l]);
+  const B = {"he": {"tw_peck": "ציפור מנקרת", "twd_peck": "מהירה, מנקרת אויב אחד", "tw_frost": "יונת קרח", "twd_frost": "מאטה את האויבים", "tw_chick": "תרנגולת זהב", "twd_chick": "לא יורה — מטילה ביצי זהב שהן זרעים", "tw_bee": "דבורת עוקץ", "twd_bee": "עוקץ רעל שפוגע לאורך זמן", "tw_dragon": "דרקונצ׳יק", "twd_dragon": "נושף אש על קבוצה, טווח קצר", "tw_cannon": "תותח אגוזים", "twd_cannon": "פיצוץ שפוגע בכמה אויבים", "tw_gatling": "מקלע זרעים", "twd_gatling": "יורה מהר מאוד, טווח קצר", "tw_tesla": "מגדל ברקים", "twd_tesla": "ברק שקופץ בין כמה אויבים", "tw_mortar": "מרגמה", "twd_mortar": "טווח ענק ופיצוץ גדול, לא יורה מקרוב", "tw_sniper": "תותח צלף", "twd_sniper": "מכה חזקה מאוד, בוחר את החזק ביותר", "tw_laser": "קרן לייזר", "twd_laser": "מתחזקת ככל שהיא נשארת על אותה מטרה", "td_new_tower": "🎉 מגדל חדש: {n}!", "td_locked": "נפתח בשלב {n}", "td_lvl": "רמה {n}", "td_gfx3": "תצוגה: תלת־ממד", "td_gfx2": "תצוגה: דו־ממד (קל לטלפון)", "td_loading3d": "טוען תלת־ממד…"}, "en": {"tw_peck": "Pecker Bird", "twd_peck": "Fast, pecks one enemy", "tw_frost": "Frost Pigeon", "twd_frost": "Slows enemies down", "tw_chick": "Golden Hen", "twd_chick": "No attack — lays golden eggs = seeds", "tw_bee": "Sting Bee", "twd_bee": "Poison sting that hurts over time", "tw_dragon": "Little Dragon", "twd_dragon": "Breathes fire on a group, short range", "tw_cannon": "Nut Cannon", "twd_cannon": "Blast that hits several enemies", "tw_gatling": "Seed Gatling", "twd_gatling": "Shoots very fast, short range", "tw_tesla": "Lightning Tower", "twd_tesla": "Lightning that jumps between enemies", "tw_mortar": "Mortar", "twd_mortar": "Huge range and big blast, won't fire up close", "tw_sniper": "Sniper Cannon", "twd_sniper": "Very strong hit, aims at the toughest", "tw_laser": "Laser Beam", "twd_laser": "Gets stronger the longer it stays on one target", "td_new_tower": "🎉 New tower: {n}!", "td_locked": "Unlocks at level {n}", "td_lvl": "Level {n}", "td_gfx3": "Graphics: 3D", "td_gfx2": "Graphics: 2D (light)", "td_loading3d": "Loading 3D…"}, "ru": {"tw_peck": "Птица-клевун", "twd_peck": "Быстрая, клюёт одного врага", "tw_frost": "Ледяной голубь", "twd_frost": "Замедляет врагов", "tw_chick": "Золотая курица", "twd_chick": "Не атакует — несёт золотые яйца = зёрна", "tw_bee": "Пчела-жало", "twd_bee": "Ядовитое жало, урон со временем", "tw_dragon": "Дракончик", "twd_dragon": "Огонь по группе, малая дальность", "tw_cannon": "Ореховая пушка", "twd_cannon": "Взрыв по нескольким врагам", "tw_gatling": "Зерномёт", "twd_gatling": "Стреляет очень быстро, малая дальность", "tw_tesla": "Башня молний", "twd_tesla": "Молния прыгает между врагами", "tw_mortar": "Мортира", "twd_mortar": "Огромная дальность и большой взрыв, вблизи не стреляет", "tw_sniper": "Снайперская пушка", "twd_sniper": "Очень сильный удар по самому крепкому", "tw_laser": "Лазер", "twd_laser": "Сильнее, чем дольше держит одну цель", "td_new_tower": "🎉 Новая башня: {n}!", "td_locked": "Откроется на уровне {n}", "td_lvl": "Уровень {n}", "td_gfx3": "Графика: 3D", "td_gfx2": "Графика: 2D (легко)", "td_loading3d": "Загрузка 3D…"}, "es": {"tw_peck": "Pájaro picador", "twd_peck": "Rápido, pica a un enemigo", "tw_frost": "Paloma de hielo", "twd_frost": "Ralentiza a los enemigos", "tw_chick": "Gallina dorada", "twd_chick": "No ataca — pone huevos de oro = semillas", "tw_bee": "Abeja aguijón", "twd_bee": "Aguijón venenoso que daña con el tiempo", "tw_dragon": "Dragoncito", "twd_dragon": "Fuego sobre un grupo, corto alcance", "tw_cannon": "Cañón de nueces", "twd_cannon": "Explosión que golpea a varios", "tw_gatling": "Ametralladora de semillas", "twd_gatling": "Dispara muy rápido, corto alcance", "tw_tesla": "Torre de rayos", "twd_tesla": "Un rayo que salta entre enemigos", "tw_mortar": "Mortero", "twd_mortar": "Alcance enorme y gran explosión, no dispara de cerca", "tw_sniper": "Cañón francotirador", "twd_sniper": "Golpe muy fuerte, apunta al más duro", "tw_laser": "Rayo láser", "twd_laser": "Más fuerte cuanto más tiempo sigue al mismo objetivo", "td_new_tower": "🎉 ¡Nueva torre: {n}!", "td_locked": "Se abre en el nivel {n}", "td_lvl": "Nivel {n}", "td_gfx3": "Gráficos: 3D", "td_gfx2": "Gráficos: 2D (ligero)", "td_loading3d": "Cargando 3D…"}, "ar": {"tw_peck": "الطائر النقّار", "twd_peck": "سريع، ينقر عدواً واحداً", "tw_frost": "حمامة الجليد", "twd_frost": "تبطئ الأعداء", "tw_chick": "الدجاجة الذهبية", "twd_chick": "لا تهاجم — تبيض بيضاً ذهبياً = بذور", "tw_bee": "نحلة اللسع", "twd_bee": "لسعة سامة تؤذي مع الوقت", "tw_dragon": "التنين الصغير", "twd_dragon": "ينفث ناراً على مجموعة، مدى قصير", "tw_cannon": "مدفع الجوز", "twd_cannon": "انفجار يصيب عدة أعداء", "tw_gatling": "رشاش البذور", "twd_gatling": "يطلق بسرعة كبيرة، مدى قصير", "tw_tesla": "برج البرق", "twd_tesla": "برق يقفز بين الأعداء", "tw_mortar": "الهاون", "twd_mortar": "مدى هائل وانفجار كبير، لا يطلق عن قرب", "tw_sniper": "مدفع القنص", "twd_sniper": "ضربة قوية جداً على الأقوى", "tw_laser": "شعاع الليزر", "twd_laser": "يقوى كلما بقي على الهدف نفسه", "td_new_tower": "🎉 برج جديد: {n}!", "td_locked": "يُفتح في المرحلة {n}", "td_lvl": "المستوى {n}", "td_gfx3": "العرض: ثلاثي الأبعاد", "td_gfx2": "العرض: ثنائي الأبعاد (خفيف)", "td_loading3d": "جارٍ تحميل 3D…"}};
+  for (const l in B) Object.assign(LANG[l], B[l]);
 })();
 
 /* ===== src/i18n_cata.js ===== */
@@ -2145,7 +2174,7 @@ ar: {
 /* ===== src/app.js ===== */
 'use strict';
 /* ThinkNest — מעטפת: שפות, אחסון, ניווט, מסכים, אונליין (NestLink). המשחקים נרשמים ב-Games. */
-const APP_VERSION = '2.0.3';
+const APP_VERSION = '2.1.0';
 const $ = (s, r) => (r || document).querySelector(s);
 const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
 const store = {
@@ -2302,7 +2331,7 @@ RENDER.settings = () => {
   <div class="lbl">${T('lang')}</div><div class="seg" id="sLang">${Object.keys(LANG).map(l => `<button data-l="${l}" class="${S.lang === l ? 'on' : ''}">${LANG[l].name}</button>`).join('')}</div>
   <div class="lbl">${T('theme')}</div><div class="seg" id="sTh">${THEMES.map(t => `<button data-t="${t}" class="${S.theme === t ? 'on' : ''}">${{ black: '⚫', night: '🔵', forest: '🟢', sunset: '🟠', light: '⚪' }[t]}</button>`).join('')}</div>
   <div class="lbl">${T('sound')} / ${T('vib')}</div><div class="seg"><button id="sSnd" class="${S.sound ? 'on' : ''}">🔊 ${S.sound ? T('on') : T('off')}</button><button id="sVib" class="${S.vib ? 'on' : ''}">📳 ${S.vib ? T('on') : T('off')}</button></div>
-  <div class="lbl">${T('about')}</div><div class="card hint" style="text-align:start">${T('about_t')}<br>ThinkNest ${APP_VERSION} · AppNest<br><a href="privacy_policy.html" style="color:var(--acc)">${T('privacy')}</a></div>
+  <div class="lbl">${T('about')}</div><div class="card hint" style="text-align:start">${T('about_t')}<br>ThinkNest ${APP_VERSION} · AppNest<br><span style="opacity:.75;font-size:.9em">3D models: Quaternius (CC0) · three.js (MIT)</span><br><a href="privacy_policy.html" style="color:var(--acc)">${T('privacy')}</a></div>
   <button class="btn" id="sReset" style="margin-top:16px;color:var(--bad)">${T('reset_all')}</button>`;
   wireBack(el);
   $('#sName', el).oninput = e => { S.name = e.target.value.slice(0, 14); saveS(); };
@@ -3143,7 +3172,14 @@ window.__tn = { get run() { return activeRun; }, get sc() { return curSc; }, get
 (function () {
   const E = TDEngine, DT = E.DT;
   const EN = { bug: ['🐞', '#b5651d'], ant: ['🐜', '#7a2a2a'], snail: ['🐌', '#5a8f4a'], shell: ['🪲', '#5c6f8a'], king: ['👑', '#e8b84a'] };
-  const TW = { peck: ['🪶', '#e8b84a'], cannon: ['🌰', '#b5651d'], frost: ['❄️', '#6aa9ff'] };
+  const TW = { peck: ['🪶', '#e8b84a'], cannon: ['🌰', '#b5651d'], frost: ['❄️', '#6aa9ff'], chick: ['🐔', '#ffd34a'], bee: ['🐝', '#8ee06a'], dragon: ['🐉', '#ff8a2a'], gatling: ['⚙️', '#8fae4f'], tesla: ['⚡', '#5ff2ff'], mortar: ['💣', '#b8473a'], sniper: ['🎯', '#9fb3d1'], laser: ['🔆', '#ff4fd8'] };
+  // ----- תלת־ממד: טעינה עצלה של td3d/td3d.js (Three.js + מודלים) -----
+  const D3 = { st: 'idle', thumbs: null, want() { return !S.td2d; },
+    load() { if (this.st !== 'idle') return; if (!(window.WebGLRenderingContext)) { this.st = 'fail'; return; } this.st = 'loading';
+      const sc = document.createElement('script'); sc.src = 'td3d/td3d.js?v=' + (window.TD3D_V || '1'); sc.onload = () => { if (!window.TD3D || !TD3D.supported()) { this.st = 'fail'; return; } this.st = 'ready'; const K = 'td3d_th_' + (window.TD3D_V || '1'); try { const c = JSON.parse(localStorage.getItem(K) || 'null'); if (c && c.peck) { this.thumbs = c; return; } } catch (e) {}
+        TD3D.thumbs().then(t => { this.thumbs = t; try { localStorage.setItem(K, JSON.stringify(t)); } catch (e) {} if (activeRun && activeRun.sides) activeRun.sides.forEach(x => x.sig = ''); }); };
+      sc.onerror = () => { this.st = 'fail'; }; document.head.appendChild(sc); } };
+  const twIcon = t => D3.thumbs && D3.thumbs[t] ? `<img src="${D3.thumbs[t]}" alt="" style="width:40px;height:40px;display:block;margin:-4px auto -2px;pointer-events:none">` : `<span style="font-size:22px;line-height:34px">${TW[t][0]}</span>`;
   const rnd = () => Math.random();
 
   function drawWorld(c, w, cs, o) { // o: {sel, alpha}
@@ -3185,8 +3221,9 @@ window.__tn = { get run() { return activeRun; }, get sc() { return curSc; }, get
       this.bw = $('[data-bw]', this.root); this.cv = $('canvas', this.bw); this.ctl = $('[data-ctl]', this.root);
       this.ctl.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;direction:ltr;justify-content:center';
       let down = null;
-      this.cv.addEventListener('pointerdown', e => { down = [e.clientX, e.clientY]; e.preventDefault(); });
-      this.cv.addEventListener('pointerup', e => { if (!down) return; const d = Math.hypot(e.clientX - down[0], e.clientY - down[1]); down = null; if (d < 26) this.tap(e.clientX, e.clientY); });
+      this.evq = []; if (D3.want()) D3.load();
+      this.bw.addEventListener('pointerdown', e => { down = [e.clientX, e.clientY]; e.preventDefault(); });
+      this.bw.addEventListener('pointerup', e => { if (!down) return; const d = Math.hypot(e.clientX - down[0], e.clientY - down[1]); down = null; if (d < 26) this.tap(e.clientX, e.clientY); });
       this.ctl.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b && !b.disabled) this.act(b.dataset.a, b.dataset.v); });
     }
     layout() {
@@ -3194,18 +3231,18 @@ window.__tn = { get run() { return activeRun; }, get sc() { return curSc; }, get
       const d = Math.min(window.devicePixelRatio || 1, 2), W = m.W * this.cs, H = m.H * this.cs; this.cv.width = Math.round(W * d); this.cv.height = Math.round(H * d); this.cv.style.width = W + 'px'; this.cv.style.height = H + 'px';
       this.ctx = this.cv.getContext('2d'); this.ctx.setTransform(d, 0, 0, d, 0, 0);
     }
-    local(cx, cy) { const r = this.cv.getBoundingClientRect(); return this.rot ? [(r.right - cx) / this.cs, (r.bottom - cy) / this.cs] : [(cx - r.left) / this.cs, (cy - r.top) / this.cs]; }
+    local(cx, cy) { if (this.v3) return this.v3.pick(cx, cy) || [-1, -1]; const r = this.cv.getBoundingClientRect(); return this.rot ? [(r.right - cx) / this.cs, (r.bottom - cy) / this.cs] : [(cx - r.left) / this.cs, (cy - r.top) / this.cs]; }
     tap(cx, cy) {
       if (this.run.state !== 'play' || this.run.paused || this.w.over) return; const [u, v] = this.local(cx, cy), x = Math.floor(u), y = Math.floor(v), w = this.w;
       const tw = w.grid[x + ',' + y]; if (tw) { this.sel = this.sel === tw ? null : tw; SFX.tap(); return; }
       if (E.canBuild(w, x, y)) {
-        const T = E.TOWERS[this.type]; if (w.seeds < T.cost) { this.flash = 0.5; SFX.hit(); toast(T2('td_nomoney'), 1000); return; }
+        if (!this.unlocked(this.type)) return; const T = E.TOWERS[this.type]; if (w.seeds < T.cost) { this.flash = 0.5; SFX.hit(); toast(T2('td_nomoney'), 1000); return; }
         this.sel = E.build(w, x, y, this.type) || null; this.sel = null; SFX.lock(); vib(15);
       } else this.sel = null;
     }
     act(a, v) {
       const w = this.w, run = this.run; if (run.state !== 'play' || w.over) return;
-      if (a === 'type') { this.type = v; this.sel = null; SFX.tap(); }
+      if (a === 'type') { if (!this.unlocked(v)) { toast(T('td_locked', { n: E.UNLOCK[v] }), 1400); SFX.hit(); return; } this.type = v; this.sel = null; SFX.tap(); }
       else if (a === 'up') { if (this.sel && E.upgrade(w, this.sel)) SFX.line(2); else SFX.hit(); }
       else if (a === 'sell') { if (this.sel) { E.sell(w, this.sel); this.sel = null; SFX.tap(); } }
       else if (a === 'x') this.sel = null;
@@ -3215,24 +3252,33 @@ window.__tn = { get run() { return activeRun; }, get sc() { return curSc; }, get
       else if (a === 'ff') { run.fast = !run.fast; }
       this.sig = '';
     }
+    unlocked(t) { return this.mode !== 'camp' || (this.run.cfg.lv && E.UNLOCK[t] <= this.run.cfg.lv.n); }
     renderCtl() {
-      const w = this.w, run = this.run, sel = this.sel; const sig = [sel ? sel.id + ':' + sel.lv : '', this.type, Math.floor(w.seeds / 5), w.potions.freeze, w.potions.bolt, w.potions.sprout, run.fast ? 1 : 0, w.wave].join('|'); if (sig === this.sig) return; this.sig = sig;
-      const B = (a, v, label, dis, cls) => `<button data-a="${a}" data-v="${v || ''}" ${dis ? 'disabled' : ''} class="tb ${cls || ''}" style="min-height:52px;min-width:${this.mode === 'duel' ? 54 : 70}px;flex:1;border-radius:14px;border:1px solid var(--line);background:var(--card);font-weight:800;font-size:15px;cursor:pointer;${dis ? 'opacity:.4;' : ''}${cls === 'on' ? 'background:var(--acc);color:var(--on-acc);' : ''}">${label}</button>`;
+      const w = this.w, run = this.run, sel = this.sel; const sig = [sel ? sel.id + ':' + sel.lv : '', this.type, Math.floor(w.seeds / 5), w.potions.freeze, w.potions.bolt, w.potions.sprout, run.fast ? 1 : 0, w.wave, D3.thumbs ? 1 : 0].join('|'); if (sig === this.sig) return; this.sig = sig;
+      const duel = this.mode === 'duel', two = run.mode === 'two';
+      const B = (a, v, label, dis, cls) => `<button data-a="${a}" data-v="${v || ''}" ${dis ? 'disabled' : ''} class="tb ${cls || ''}" style="min-height:${two ? 44 : 52}px;min-width:${duel ? 54 : 70}px;flex:1;border-radius:14px;border:1px solid var(--line);background:var(--card);font-weight:800;font-size:15px;cursor:pointer;${dis ? 'opacity:.4;' : ''}${cls === 'on' ? 'background:var(--acc);color:var(--on-acc);' : ''}">${label}</button>`;
+      const info = (t, extra) => `<div class="tdinfo" style="flex-basis:100%;text-align:center;font-size:13px;font-weight:700;min-height:18px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.7);direction:${LANG[S.lang].dir}"><b>${T('tw_' + t)}</b>${extra || ''} · <span style="opacity:.8">${T('twd_' + t)}</span></div>`;
       let h = '';
       if (sel) {
         const uc = E.upCost(sel), maxed = sel.lv >= E.MAXLV;
-        h = B('up', '', maxed ? '★ MAX' : `⬆ ${uc}🌰`, maxed || w.seeds < uc) + B('sell', '', `💰 ${Math.floor(sel.spent * 0.7)}`) + B('x', '', '✖');
+        h = info(sel.type, ' · ' + T('td_lvl', { n: sel.lv })) + B('up', '', maxed ? '★ MAX' : `⬆ ${uc}🌰`, maxed || w.seeds < uc) + B('sell', '', `💰 ${Math.floor(sel.spent * 0.7)}`) + B('x', '', '✖');
       } else {
-        h = E.TYPES.map(t => B('type', t, `${TW[t][0]} ${E.TOWERS[t].cost}`, false, this.type === t ? 'on' : '')).join('');
-        if (this.mode === 'duel') h += `<div style="flex-basis:100%;height:0"></div>` + E.SENDS.map(k => B('send', k, `${EN[k][0]} ${E.KINDS[k].cost}<small style="display:block;font-weight:500;opacity:.7">+${E.KINDS[k].inc}</small>`, w.seeds < E.KINDS[k].cost)).join('');
-        else h += `<div style="flex-basis:100%;height:0"></div>` + [['freeze', '🧊'], ['bolt', '⚡'], ['sprout', '🌱']].map(p => B('potion', p[0], p[1] + (w.potions[p[0]] ? '' : ' ✗'), !w.potions[p[0]])).join('') + B('early', '', '▶ +10🌰', w.wave >= w.waves.length - 1) + B('ff', '', run.fast ? '⏩×2' : '▶×1');
+        const tb = t => { const lk = !this.unlocked(t), on = this.type === t, c = E.TOWERS[t].cost, poor = w.seeds < c;
+          return `<button data-a="type" data-v="${t}" class="tb ${on ? 'on' : ''}" style="flex:0 0 auto;width:${two ? 52 : 60}px;min-height:${two ? 52 : 62}px;padding:2px 0 3px;border-radius:14px;border:${on ? '2px solid var(--acc)' : '1px solid var(--line)'};background:${on ? 'color-mix(in srgb,var(--acc) 30%,var(--card))' : 'var(--card)'};font-weight:800;font-size:13px;cursor:pointer;position:relative;${lk ? 'opacity:.45;filter:grayscale(1);' : poor ? 'opacity:.7;' : ''}">${twIcon(t)}<span style="display:block;line-height:14px">${lk ? '🔒' + E.UNLOCK[t] : c + '🌰'}</span></button>`; };
+        h = info(this.type) + `<div class="tdrow" style="flex-basis:100%;display:flex;gap:5px;overflow-x:auto;overflow-y:hidden;padding:2px 2px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch">${E.TYPES.map(tb).join('')}</div>`;
+        if (duel) h += E.SENDS.map(k => B('send', k, `${EN[k][0]} ${E.KINDS[k].cost}<small style="display:block;font-weight:500;opacity:.7">+${E.KINDS[k].inc}</small>`, w.seeds < E.KINDS[k].cost)).join('');
+        else h += [['freeze', '🧊'], ['bolt', '⚡'], ['sprout', '🌱']].map(p => B('potion', p[0], p[1] + (w.potions[p[0]] ? '' : ' ✗'), !w.potions[p[0]])).join('') + B('early', '', '▶ +10🌰', w.wave >= w.waves.length - 1) + B('ff', '', run.fast ? '⏩×2' : '▶×1');
       }
-      this.ctl.innerHTML = h;
+      const row = this.ctl.querySelector('.tdrow'), sx = row ? row.scrollLeft : 0;
+      this.ctl.innerHTML = h; const nr = this.ctl.querySelector('.tdrow'); if (nr) nr.scrollLeft = sx;
     }
     draw(alpha) {
       if (!this.ctx) return; const w = this.w; for (const tw of w.towers) if (tw.shot > 0) tw.shot -= 1 / 60;
-      drawWorld(this.ctx, w, this.cs, { sel: this.sel, alpha });
-      if (this.flash > 0) { this.flash -= 1 / 60; this.ctx.fillStyle = 'rgba(255,80,80,.18)'; this.ctx.fillRect(0, 0, w.m.W * this.cs, w.m.H * this.cs); }
+      if (D3.want() && D3.st === 'ready' && !this.v3 && !this.v3fail) { try { this.v3 = new TD3D.View(this.bw, { rot: this.rot, lowRes: this.run.mode === 'two' }); this.v3.setWorld(w, this.run.theme); this.cv.style.display = 'none'; } catch (e) { this.v3fail = true; this.v3 = null; this.cv.style.display = ''; } }
+      if (this.v3 && !D3.want()) { this.v3.dispose(); this.v3 = null; this.cv.style.display = ''; this.layout(); }
+      if (this.v3) { if (this.evq.length) { this.v3.events(this.evq); this.evq = []; } this.v3.render(alpha, { sel: this.sel, fast: this.run.fast }); if (this.flash > 0) this.flash -= 1 / 60; }
+      else { this.evq = []; drawWorld(this.ctx, w, this.cs, { sel: this.sel, alpha });
+      if (this.flash > 0) { this.flash -= 1 / 60; this.ctx.fillStyle = 'rgba(255,80,80,.18)'; this.ctx.fillRect(0, 0, w.m.W * this.cs, w.m.H * this.cs); } }
       $('[data-lv]', this.root).textContent = '❤ ' + Math.max(0, w.lives);
       $('[data-sd]', this.root).textContent = '🌰 ' + Math.floor(w.seeds) + (this.mode === 'duel' ? '  (+' + (w.baseInc + w.inc) + ')' : '');
       $('[data-wv]', this.root).textContent = this.mode === 'camp' ? '🌊 ' + Math.max(0, w.wave + 1) + '/' + w.waves.length : '⏱ ' + Math.floor(this.run.t) + 's';
@@ -3243,7 +3289,7 @@ window.__tn = { get run() { return activeRun; }, get sc() { return curSc; }, get
 
   class Run {
     constructor(cfg) {
-      this.cfg = cfg; this.mode = cfg.mode; this.dead = false; this.paused = false; this.state = 'count'; this.cd = 3.2; this.lastCd = 4; this.acc = 0; this.t = 0; this.fast = false; this.net = cfg.mode === 'online'; this.sides = []; this.pd = 0; this.sentCount = [0, 0]; this.oppInfo = { l: 10, n: 0 };
+      this.cfg = cfg; this.mode = cfg.mode; this.dead = false; this.paused = false; this.state = 'count'; this.cd = 3.2; this.lastCd = 4; this.acc = 0; this.t = 0; this.fast = false; this.net = cfg.mode === 'online'; this.sides = []; this.pd = 0; this.sentCount = [0, 0]; this.oppInfo = { l: 10, n: 0 }; this.theme = cfg.mode === 'solo' ? Math.floor((cfg.lv.n - 1) / 6) : (Math.random() * 6) | 0;
       this.build(); this.last = performance.now(); this.raf = requestAnimationFrame(t => this.loop(t));
       this._rs = () => this.layout(); window.addEventListener('resize', this._rs); if (this.net) Net.handler = this;
     }
@@ -3290,7 +3336,7 @@ window.__tn = { get run() { return activeRun; }, get sc() { return curSc; }, get
         if (this.net) { this.vt = (this.vt || 0) + DT; if (this.vt >= 1) { this.vt = 0; if (Net.link && Net.link.isOpen()) Net.link.send({ type: 'v', l: this.sides[0].w.lives, n: this.sides[0].w.towers.length }); } }
       }
       for (const s of this.sides) {
-        const w = s.w; w.ev.forEach(e => { if (e === 'kill') SFX.tap(); else if (e === 'leak') { SFX.hit(); vib(30); } }); w.ev = [];
+        const w = s.w; if (w.ev.length) s.evq.push(...w.ev); w.ev.forEach(e => { if (e === 'kill') SFX.tap(); else if (e === 'leak') { SFX.hit(); vib(30); } }); w.ev = [];
       }
       this.checkEnd();
     }
@@ -3327,7 +3373,8 @@ window.__tn = { get run() { return activeRun; }, get sc() { return curSc; }, get
     }
     onBack() {
       if (this.state === 'end') { this.endAct('quit'); return; } if (this.paused) return; this.paused = true; const online = this.net;
-      const o = openOv(`<h3>${T('pause')}</h3><button class="btn pri" data-r>${T('resume')}</button>${online ? '' : `<button class="btn" data-x>${T('restart')}</button>`}<button class="btn" data-q>${T('quit')}</button>`);
+      const o = openOv(`<h3>${T('pause')}</h3><button class="btn pri" data-r>${T('resume')}</button>${online ? '' : `<button class="btn" data-x>${T('restart')}</button>`}<button class="btn" data-g3>${S.td2d ? T('td_gfx2') : T('td_gfx3')} ⇄</button><button class="btn" data-q>${T('quit')}</button>`);
+      $('[data-g3]', o).onclick = e => { S.td2d = !S.td2d; saveS(); if (!S.td2d) D3.load(); e.currentTarget.textContent = (S.td2d ? T('td_gfx2') : T('td_gfx3')) + ' ⇄'; };
       o.onclose = () => { this.paused = false; }; $('[data-r]', o).onclick = () => closeOv(o);
       const x = $('[data-x]', o); if (x) x.onclick = () => { o.onclose = null; closeOv(o); this.paused = false; this.endAct('again'); };
       $('[data-q]', o).onclick = () => { o.onclose = null; closeOv(o); if (this.net) Net.link.send({ type: 'bye' }); this.state = 'end'; this.endAct('quit'); };
@@ -3346,19 +3393,19 @@ window.__tn = { get run() { return activeRun; }, get sc() { return curSc; }, get
       else stat.innerHTML = `<span>${Math.floor(this.t)}<small>${T('t_time')}</small></span>`;
       this.raf = requestAnimationFrame(t => this.loop(t));
     }
-    destroy() { this.dead = true; cancelAnimationFrame(this.raf); window.removeEventListener('resize', this._rs); if (this.net && Net.handler === this) Net.handler = null; }
+    destroy() { this.sides.forEach(s => { if (s.v3) { try { s.v3.dispose(); } catch (e) {} s.v3 = null; } }); this.dead = true; cancelAnimationFrame(this.raf); window.removeEventListener('resize', this._rs); if (this.net && Net.handler === this) Net.handler = null; }
   }
   function launch(cfg) { if (activeRun) { try { activeRun.destroy(); } catch (e) {} activeRun = null; } curGame = 'td'; setPlayBg('td'); const was = curSc; show('play', was !== 'play'); const r = new Run(cfg); activeRun = r; return r; }
   const LEVELS = Array.from({ length: 36 }, (_, i) => ({ n: i + 1 }));
   const G = Games.td = {
     ready: true, modes: ['solo', 'cpu', 'two', 'online'], levels: LEVELS,
     art() { return '<svg viewBox="0 0 90 70" width="90" height="70"><path d="M0 50 H60 V20 H90" stroke="#b08850" stroke-width="12" fill="none"/><circle cx="30" cy="30" r="11" fill="#e8b84a"/><text x="30" y="35" font-size="14" text-anchor="middle">🪶</text><circle cx="72" cy="46" r="9" fill="#b5651d"/><text x="72" y="51" font-size="12" text-anchor="middle">🐞</text></svg>'; },
-    startSolo(n) { toast(T('td_goal'), 3200); launch({ mode: 'solo', lv: E.campaignLevel(n) }); },
+    startSolo(n) { const nu = E.TYPES.filter(t => E.UNLOCK[t] === n && n > 1); toast(nu.length ? T('td_new_tower', { n: nu.map(t => T('tw_' + t)).join(', ') }) : T('td_goal'), 3200); const r = launch({ mode: 'solo', lv: E.campaignLevel(n) }); if (nu.length) r.sides[0].type = nu[0]; },
     startCpu(lv) { toast(T('td_duel_help'), 3400); launch({ mode: 'cpu', lv }); },
     startTwo() { toast(T('td_two_help'), 3400); launch({ mode: 'two' }); },
     onlineStartMsg() { return { type: 'start', game: 'td', seed: (Math.random() * 1e9) | 0 }; },
     startOnline(m) { closeAllOv(); toast(T('td_duel_help'), 3400); launch({ mode: 'online' }); },
-    isRunning: () => !!activeRun
+    isRunning: () => !!activeRun, d3: D3
   };
   function closeAllOv() { while (overlays.length) { const o = overlays[overlays.length - 1]; if (o === guideEl) break; closeOv(o); } }
 })();
